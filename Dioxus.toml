@@ -1,0 +1,11 @@
+[application]
+name = "income_and_expenses"
+
+[web.app]
+# `dx` generates the host document in-memory. We intentionally ship no index.html,
+# and no stylesheet or script is registered here — all styling lives in Rust
+# (`src/theme.rs`), injected at runtime via `document::Style`. See SKILL.md G1/G4.
+title = "Expense Tracker"
+
+[web.watcher]
+watch_path = ["src"]

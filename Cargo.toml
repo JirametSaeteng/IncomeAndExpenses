@@ -1,0 +1,38 @@
+[package]
+name = "income_and_expenses"
+version = "0.2.0"
+edition = "2021"
+authors = ["Jiramet"]
+description = "Personal Expense Tracker — 100% Rust / Dioxus WASM frontend on Supabase"
+
+[dependencies]
+# --- UI: pure Rust, WASM target. No .html / .css / .js files anywhere. ---
+# `logger` ships in-tree as of 0.7, so no separate dioxus-logger dependency.
+dioxus = { version = "0.7", features = ["web", "router"] }
+
+# --- HTTP: reqwest compiles to `fetch` bindings on wasm32-unknown-unknown. ---
+# default-features = false keeps native TLS stacks out of the wasm build.
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+
+# --- Serialization ---
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# --- Dates: `wasmbind` routes the clock and local offset through JS `Date`. ---
+chrono = { version = "0.4", default-features = false, features = [
+    "std",
+    "serde",
+    "clock",
+    "wasmbind",
+] }
+
+# --- Typed browser bindings, used only for localStorage session persistence. ---
+# Typed web-sys is allowed; hand-written JS / eval is not (see SKILL.md G2).
+web-sys = { version = "0.3", features = ["Window", "Storage"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
